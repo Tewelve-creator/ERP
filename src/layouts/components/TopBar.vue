@@ -5,6 +5,7 @@ import { useUserStore } from '@/stores/user'
 import { useTabsStore } from '@/stores/tabs'
 import { useThemeStore } from '@/stores/theme'
 import { APP_TITLE, TENANT_DEMO_NAME } from '@/config'
+import GlobalSearch from './GlobalSearch.vue'
 
 defineProps<{ collapsed: boolean }>()
 const emit = defineEmits<{ toggleCollapse: [] }>()
@@ -38,9 +39,7 @@ function onLogout() {
     </div>
 
     <div class="center">
-      <slot name="search">
-        <!-- 任务 5 在此挂载 GlobalSearch -->
-      </slot>
+      <GlobalSearch />
     </div>
 
     <div class="right">
