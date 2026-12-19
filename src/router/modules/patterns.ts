@@ -22,7 +22,7 @@ export const patternsRoutes: RouteRecordRaw[] = [
   {
     path: '/patterns/ai',
     name: 'patterns-ai',
-    component: Placeholder,
+    component: () => import('@/views/patterns/ai.vue'),
     meta: { title: '模式演示 · AI 建议卡', menuKey: 'patterns', hidden: true },
   },
   {

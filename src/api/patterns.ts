@@ -1,7 +1,8 @@
 import { mockRequest } from './request'
-import { getPatternDocById, queryPatternRows } from '@/mock/patterns'
+import { getPatternDocById, PATTERN_SUGGESTIONS, queryPatternRows } from '@/mock/patterns'
 import type { PageQuery, PageResult } from '@/types/common'
 import type { DocLine, DocStatus, DocTimelineEntry, TimelineAction } from '@/types/document'
+import type { AiSuggestion } from '@/types/ai'
 
 /** 列表页模式演示行 */
 export interface PatternRow {
@@ -94,4 +95,9 @@ export function transitionDoc(
       invalid()
   }
   return next
+}
+
+/** AI 建议卡演示数据（独立于任务 14 的跨页共享池；深拷贝避免演示间污染） */
+export function getPatternSuggestions(): Promise<AiSuggestion[]> {
+  return mockRequest(() => structuredClone(PATTERN_SUGGESTIONS), 250)
 }
