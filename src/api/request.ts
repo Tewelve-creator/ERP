@@ -6,7 +6,7 @@
 export function mockRequest<T>(data: T | (() => T), delay = 300): Promise<T> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(typeof data === 'function' ? data() : data)
+      resolve(typeof data === 'function' ? (data as () => T)() : data)
     }, delay)
   })
 }
