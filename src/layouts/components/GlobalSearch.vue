@@ -22,6 +22,14 @@ const TYPE_TAG: Record<SearchHit['type'], 'primary' | 'success' | 'warning' | 'i
 /** 无匹配哨兵（route 为空 → 不可跳转）：不依赖 EP 版本相关的 #empty 插槽 */
 const EMPTY_HIT: SearchHit = { type: 'doc', label: '未找到相关内容', route: '' }
 
+// 插槽 item 为 any：经类型化辅助函数取值，避免 strict 下 any 索引报错
+function tagOf(t: unknown): 'primary' | 'success' | 'warning' | 'info' {
+  return TYPE_TAG[t as SearchHit['type']]
+}
+function labelOf(t: unknown): string {
+  return TYPE_LABEL[t as SearchHit['type']]
+}
+
 async function querySearch(q: string, cb: (hits: SearchHit[]) => void) {
   const hits = await searchAll(q)
   cb(q.trim() && hits.length === 0 ? [EMPTY_HIT] : hits)
@@ -54,7 +62,7 @@ function onSelect(hit: SearchHit) {
     <template #default="{ item }">
       <span v-if="!item.route" class="empty">{{ item.label }}</span>
       <div v-else class="hit">
-        <el-tag size="small" :type="TYPE_TAG[item.type]">{{ TYPE_LABEL[item.type] }}</el-tag>
+        <el-tag size="small" :type="tagOf(item.type)">{{ labelOf(item.type) }}</el-tag>
         <span class="label">{{ item.label }}</span>
         <span v-if="item.sub" class="sub">{{ item.sub }}</span>
       </div>
