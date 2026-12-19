@@ -5,7 +5,8 @@ import type { ColumnDef } from '@/types/common'
 /** 报表页模式 · 报表表格：列定义驱动 + 固定底部合计行（summaryRow） */
 const props = defineProps<{
   columns: ColumnDef[]
-  rows: Record<string, unknown>[]
+  /** unknown[]：接受任意实体接口数组（如 AgingRow[]），避免索引签名不兼容 */
+  rows: unknown[]
   summaryRow?: Record<string, unknown>
 }>()
 

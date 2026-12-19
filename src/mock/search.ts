@@ -1,5 +1,6 @@
 import type { SearchHit } from '@/api/search'
 import { MDM_CUSTOMERS, MDM_MATERIALS, MDM_SUPPLIERS } from './mdm'
+import { FINANCE_VOUCHERS } from './finance'
 
 /**
  * 全局搜索数据源（任务 11 起聚合真实模块 mock；单据种子在任务 12/13 建成后同样聚合）。
@@ -13,7 +14,7 @@ interface SeedRow {
   route: string
 }
 
-/** 单据种子（任务 12/13 的财务/供应链 mock 建成后改为聚合） */
+/** 单据种子：凭证已聚合真实财务 mock（任务 12）；PO/SO 静态种子待任务 13 聚合 */
 const DOC_SEEDS: SeedRow[] = [
   {
     type: 'doc',
@@ -29,13 +30,13 @@ const DOC_SEEDS: SeedRow[] = [
     sub: '销售订单 · 杭州华腾机械有限公司',
     route: '/scm/so/so-0007',
   },
-  {
-    type: 'doc',
-    match: '记-2026-12-0003 v-0003 凭证',
-    label: '凭证 记-2026-12-0003',
-    sub: '总账凭证 · 采购钢材入库',
-    route: '/finance/voucher/v-0003',
-  },
+  ...FINANCE_VOUCHERS.map((v) => ({
+    type: 'doc' as const,
+    match: `${v.no} ${v.summary}`.toLowerCase(),
+    label: `凭证 ${v.no}`,
+    sub: `总账凭证 · ${v.summary}`,
+    route: `/finance/voucher/${v.id}`,
+  })),
 ]
 
 function mdmSeeds(): SeedRow[] {
