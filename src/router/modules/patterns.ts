@@ -10,7 +10,7 @@ export const patternsRoutes: RouteRecordRaw[] = [
   {
     path: '/patterns/list',
     name: 'patterns-list',
-    component: Placeholder,
+    component: () => import('@/views/patterns/list.vue'),
     meta: { title: '模式演示 · 列表页', menuKey: 'patterns', hidden: true },
   },
   {
