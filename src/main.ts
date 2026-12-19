@@ -9,8 +9,9 @@ import 'dayjs/locale/zh-cn'
 import '@/styles/tokens.css'
 import '@/styles/index.css'
 import App from './App.vue'
+import router from './router'
 
 const app = createApp(App)
-app.use(createPinia()).use(ElementPlus, { locale: zhCn })
+app.use(createPinia()).use(router).use(ElementPlus, { locale: zhCn })
 for (const [name, comp] of Object.entries(ElIcons)) app.component(name, comp)
 app.mount('#app')
