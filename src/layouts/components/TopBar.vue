@@ -48,7 +48,7 @@ function onLogout() {
       <el-dropdown @command="onSwitchRole">
         <span class="trigger">
           {{ user.role?.name ?? '未登录' }}
-          <el-icon><component is="ArrowDown" /></el-icon>
+          <el-icon><component :is="'ArrowDown'" /></el-icon>
         </span>
         <template #dropdown>
           <el-dropdown-menu>
@@ -72,7 +72,7 @@ function onLogout() {
       </el-button>
       <el-dropdown>
         <span class="trigger" aria-label="用户菜单">
-          <el-icon><component is="User" /></el-icon>
+          <el-icon><component :is="'User'" /></el-icon>
         </span>
         <template #dropdown>
           <el-dropdown-menu>
