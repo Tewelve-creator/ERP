@@ -9,6 +9,12 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],
   prettierSkip,
-  { files: ['**/*.vue'], languageOptions: { parserOptions: { parser: tseslint.parser } } },
+  {
+    files: ['**/*.vue'],
+    languageOptions: { parserOptions: { parser: tseslint.parser } },
+    // <script lang="ts"> 由 vue-tsc 全量类型检查兜底；
+    // no-undef 对 .vue 内浏览器全局（localStorage/document 等）误报，按 typescript-eslint 官方建议关闭
+    rules: { 'no-undef': 'off' },
+  },
   { rules: { 'vue/multi-word-component-names': 'off' } },
 )
