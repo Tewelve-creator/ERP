@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
+import { useTabsStore } from '@/stores/tabs'
 import { workbenchRoutes } from './modules/workbench'
 import { financeRoutes } from './modules/finance'
 import { scmRoutes } from './modules/scm'
@@ -32,7 +33,7 @@ declare module 'vue-router' {
 
 const Placeholder = () => import('@/views/PlaceholderView.vue')
 
-/** 全部业务路由（'/' 布局的 children；任务 4 SidebarMenu 也由此生成菜单） */
+/** 全部业务路由（'/' 布局的 children；SidebarMenu 也由此生成菜单） */
 export const businessRoutes: RouteRecordRaw[] = [
   ...workbenchRoutes,
   ...financeRoutes,
@@ -53,11 +54,15 @@ export const businessRoutes: RouteRecordRaw[] = [
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/login', name: 'login', component: Placeholder, meta: { title: '登录' } },
+    {
+      path: '/login',
+      name: 'login',
+      component: () => import('@/views/login/index.vue'),
+      meta: { title: '登录' },
+    },
     {
       path: '/',
-      // 任务 3 临时布局（仅 router-view）；任务 4 替换为 MainLayout 并删除 TempLayout
-      component: () => import('@/layouts/TempLayout.vue'),
+      component: () => import('@/layouts/MainLayout.vue'),
       redirect: '/workbench',
       children: businessRoutes,
     },
@@ -81,6 +86,14 @@ router.beforeEach((to) => {
     return '/workbench'
   }
   return true
+})
+
+// 页签接线：非登录页且非 404 的已登录导航都开页签（按 path 去重，工作台固定）
+router.afterEach((to) => {
+  if (to.path === '/login' || to.name === 'not-found') return
+  const user = useUserStore()
+  if (!user.role) return
+  useTabsStore().openTab(to.path, to.meta.title ?? '未命名')
 })
 
 export default router

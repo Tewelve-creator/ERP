@@ -35,6 +35,9 @@
   --erp-radius-sm: 4px;
   --erp-radius-md: 8px;
 
+  /* 阴影（映射 EP 变量，深色模式自动继承） */
+  --erp-shadow-card: var(--el-box-shadow-light);
+
   /* 布局尺寸 */
   --erp-header-height: 56px;
   --erp-sidebar-width: 220px;
