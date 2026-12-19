@@ -31,8 +31,6 @@ declare module 'vue-router' {
   }
 }
 
-const Placeholder = () => import('@/views/PlaceholderView.vue')
-
 /** 全部业务路由（'/' 布局的 children；SidebarMenu 也由此生成菜单） */
 export const businessRoutes: RouteRecordRaw[] = [
   ...workbenchRoutes,
