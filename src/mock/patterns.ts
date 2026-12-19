@@ -1,6 +1,6 @@
 import type { PageQuery, PageResult } from '@/types/common'
 import type { DocStatus } from '@/types/document'
-import type { PatternRow } from '@/api/patterns'
+import type { PatternDoc, PatternRow } from '@/api/patterns'
 import { paginate } from '@/api/request'
 
 const NAMES = [
@@ -56,4 +56,27 @@ export function queryPatternRows(q: PageQuery): PageResult<PatternRow> {
   }
 
   return paginate(rows, q.page, q.size)
+}
+
+/** 单据页模式演示单据（草稿态，4 行明细；每次读取返回深拷贝，演示互不污染） */
+export const PATTERN_DOC: PatternDoc = {
+  id: 'pd-0001',
+  no: 'DEMO-DOC-0001',
+  title: '演示单据 · 钢材采购入库',
+  date: '2026-12-15',
+  status: 'draft',
+  reversed: false,
+  lines: [
+    { id: 'l1', code: 'MAT-GG-0001', name: '冷轧钢板 SPCC-1.0', qty: 120, unit: '张', price: 185.5, amount: 22260 },
+    { id: 'l2', code: 'MAT-GG-0002', name: '不锈钢管 304-Φ25', qty: 60, unit: '根', price: 96, amount: 5760 },
+    { id: 'l3', code: 'MAT-DZ-0003', name: '伺服电机 750W', qty: 8, unit: '台', price: 1250, amount: 10000 },
+    { id: 'l4', code: 'MAT-LX-0004', name: '铝合金型材 6063', qty: 200, unit: '米', price: 32.8, amount: 6560 },
+  ],
+  timeline: [
+    { action: 'draft', operator: '张采购', time: '2026-12-15 09:30:00', comment: '创建单据' },
+  ],
+}
+
+export function getPatternDocById(id: string): PatternDoc | undefined {
+  return PATTERN_DOC.id === id ? structuredClone(PATTERN_DOC) : undefined
 }

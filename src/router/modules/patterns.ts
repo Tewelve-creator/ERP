@@ -16,7 +16,7 @@ export const patternsRoutes: RouteRecordRaw[] = [
   {
     path: '/patterns/doc',
     name: 'patterns-doc',
-    component: Placeholder,
+    component: () => import('@/views/patterns/doc.vue'),
     meta: { title: '模式演示 · 单据页', menuKey: 'patterns', hidden: true },
   },
   {
