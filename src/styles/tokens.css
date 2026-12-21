@@ -1,0 +1,46 @@
+/* ============================================================
+ * ERP 前端基线 Design Tokens（唯一允许的样式取值来源）
+ * 规则（README 基线规则 #2）：颜色/字号/间距/圆角只允许引用
+ * 本文件的 --erp-* 变量，视图与组件内禁止裸写样式值。
+ * 色板映射 Element Plus 变量 → 深色模式（html.dark）自动继承。
+ * ============================================================ */
+
+:root {
+  /* 色板（映射 EP 变量；选型基准：浅色模式下文本对比度 ≥ 4.5:1） */
+  --erp-color-primary: var(--el-color-primary);
+  --erp-color-success: var(--el-color-success);
+  --erp-color-warning: var(--el-color-warning);
+  --erp-color-danger: var(--el-color-danger);
+  --erp-color-info: var(--el-color-info);
+  --erp-text-primary: var(--el-text-color-primary);
+  --erp-text-secondary: var(--el-text-color-regular);
+  --erp-bg-page: var(--el-bg-color-page);
+  --erp-bg-card: var(--el-bg-color);
+  --erp-border-color: var(--el-border-color);
+
+  /* 字号 */
+  --erp-font-size-sm: 12px;
+  --erp-font-size-base: 14px;
+  --erp-font-size-lg: 16px;
+  --erp-font-size-title: 18px;
+
+  /* 间距 */
+  --erp-space-xs: 4px;
+  --erp-space-sm: 8px;
+  --erp-space-md: 16px;
+  --erp-space-lg: 24px;
+  --erp-space-xl: 32px;
+
+  /* 圆角 */
+  --erp-radius-sm: 4px;
+  --erp-radius-md: 8px;
+
+  /* 阴影（映射 EP 变量，深色模式自动继承） */
+  --erp-shadow-card: var(--el-box-shadow-light);
+
+  /* 布局尺寸 */
+  --erp-header-height: 56px;
+  --erp-sidebar-width: 220px;
+  --erp-sidebar-collapsed-width: 64px;
+  --erp-tabs-height: 40px;
+}
