@@ -6,7 +6,7 @@ import { useUserStore } from '@/stores/user'
 
 /**
  * 开放平台 · 应用与密钥（TEN-201）：
- * secret 默认掩码 'sk_live_****'；「显示」必须经二次确认对话框，明文展示计入审计（演示口径）。
+ * secret 默认掩码；「显示」必须经二次确认对话框，明文展示计入审计（演示口径）。
  */
 const user = useUserStore()
 const apps = ref<PortalApp[]>([])

@@ -36,7 +36,7 @@ function maskSecret(secret: string): string {
   return `${secret.slice(0, 8)}****`
 }
 
-/** 应用列表（secret 一律掩码出口，如 'sk_live_****'） */
+/** 应用列表（secret 一律掩码出口，如 'demo-xxx'） */
 export function getApps(): Promise<PortalApp[]> {
   return mockRequest(
     () => structuredClone(PORTAL_APPS).map((a) => ({ ...a, secret: maskSecret(a.secret) })),
