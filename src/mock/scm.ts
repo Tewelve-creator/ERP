@@ -183,10 +183,14 @@ export const SCM_DELIVERIES: DeliveryNote[] = [
 
 export const WAREHOUSES = ['原材料一号仓', '成品二号仓', '电子件三号仓']
 
-/** 20 行库存（四维量：在手/可用/在途/锁定，SCM-304；idx0 冷轧钢板可用 80 < 安全库存 150 呼应 ai-s001） */
+/**
+ * 20 行库存（四维量：在手/可用/在途/锁定，SCM-304）。
+ * 与 AI 建议数据对齐：idx0 冷轧钢板可用 80 < 安全库存 150（ai-s001）；
+ * idx2 伺服电机可用 52，逼近再订货点 45（ai-s005）。
+ */
 export const SCM_INVENTORY: InventoryItem[] = MDM_MATERIALS.slice(0, 20).map((m, i) => {
-  const onHand = i === 0 ? 96 : 200 + ((i * 137) % 900)
-  const locked = i === 0 ? 16 : Math.round(onHand * 0.1)
+  const onHand = i === 0 ? 96 : i === 2 ? 58 : 200 + ((i * 137) % 900)
+  const locked = i === 0 ? 16 : i === 2 ? 6 : Math.round(onHand * 0.1)
   const available = onHand - locked
   return {
     materialCode: m.code,
@@ -236,7 +240,7 @@ export const SCM_STOCKTAKES: StocktakeNote[] = [
     status: 'pending',
     reversed: false,
     lines: [
-      { materialCode: MDM_MATERIALS[2].code, materialName: MDM_MATERIALS[2].name, bookQty: 52, actualQty: 51, diff: -1 },
+      { materialCode: MDM_MATERIALS[2].code, materialName: MDM_MATERIALS[2].name, bookQty: 58, actualQty: 57, diff: -1 },
       { materialCode: MDM_MATERIALS[6].code, materialName: MDM_MATERIALS[6].name, bookQty: 24, actualQty: 24, diff: 0 },
     ],
     timeline: buildDocTimeline('pending', false, '2026-12-19', WH_OPS),
