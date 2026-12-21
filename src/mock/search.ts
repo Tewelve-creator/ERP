@@ -1,6 +1,7 @@
 import type { SearchHit } from '@/api/search'
 import { MDM_CUSTOMERS, MDM_MATERIALS, MDM_SUPPLIERS } from './mdm'
 import { FINANCE_VOUCHERS } from './finance'
+import { SCM_POS, SCM_SOS } from './scm'
 
 /**
  * 全局搜索数据源（任务 11 起聚合真实模块 mock；单据种子在任务 12/13 建成后同样聚合）。
@@ -14,22 +15,22 @@ interface SeedRow {
   route: string
 }
 
-/** 单据种子：凭证已聚合真实财务 mock（任务 12）；PO/SO 静态种子待任务 13 聚合 */
+/** 单据种子：凭证/采购订单/销售订单均已聚合真实模块 mock（任务 12/13） */
 const DOC_SEEDS: SeedRow[] = [
-  {
-    type: 'doc',
-    match: 'po-2026-0001',
-    label: 'PO-2026-0001',
-    sub: '采购订单 · 沙钢集团有限公司',
-    route: '/scm/po/po-0001',
-  },
-  {
-    type: 'doc',
-    match: 'so-2026-0007',
-    label: 'SO-2026-0007',
-    sub: '销售订单 · 杭州华腾机械有限公司',
-    route: '/scm/so/so-0007',
-  },
+  ...SCM_POS.map((p) => ({
+    type: 'doc' as const,
+    match: `${p.no} ${p.supplierName}`.toLowerCase(),
+    label: p.no,
+    sub: `采购订单 · ${p.supplierName}`,
+    route: `/scm/po/${p.id}`,
+  })),
+  ...SCM_SOS.map((s) => ({
+    type: 'doc' as const,
+    match: `${s.no} ${s.customerName}`.toLowerCase(),
+    label: s.no,
+    sub: `销售订单 · ${s.customerName}`,
+    route: `/scm/so/${s.id}`,
+  })),
   ...FINANCE_VOUCHERS.map((v) => ({
     type: 'doc' as const,
     match: `${v.no} ${v.summary}`.toLowerCase(),
