@@ -2,6 +2,7 @@ import type { SearchHit } from '@/api/search'
 import { MDM_CUSTOMERS, MDM_MATERIALS, MDM_SUPPLIERS } from './mdm'
 import { FINANCE_VOUCHERS } from './finance'
 import { SCM_POS, SCM_SOS } from './scm'
+import { CRM_QUOTES } from './crm'
 
 /**
  * 全局搜索数据源（任务 11 起聚合真实模块 mock；单据种子在任务 12/13 建成后同样聚合）。
@@ -30,6 +31,13 @@ const DOC_SEEDS: SeedRow[] = [
     label: s.no,
     sub: `销售订单 · ${s.customerName}`,
     route: `/scm/so/${s.id}`,
+  })),
+  ...CRM_QUOTES.map((q) => ({
+    type: 'doc' as const,
+    match: `${q.no} ${q.customerName}`.toLowerCase(),
+    label: `报价单 ${q.no}`,
+    sub: `销售报价 · ${q.customerName}`,
+    route: `/crm/quote/${q.id}`,
   })),
   ...FINANCE_VOUCHERS.map((v) => ({
     type: 'doc' as const,
