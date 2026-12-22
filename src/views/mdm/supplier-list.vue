@@ -121,14 +121,18 @@ onMounted(fetchRows)
     <div class="table-head">
       <h2>供应商主数据</h2>
       <div class="head-actions">
-        <el-button @click="importVisible = true">模板导入</el-button>
-        <el-button
-          type="primary"
-          :disabled="user.isReadonly"
-          @click="ElMessage.info('原型演示：新增供应商将进入准入审核流程（AI 初审 + 人工终审）')"
-        >
-          新增供应商
-        </el-button>
+        <el-tooltip content="只读角色" :disabled="!user.isReadonly">
+          <el-button :disabled="user.isReadonly" @click="importVisible = true">模板导入</el-button>
+        </el-tooltip>
+        <el-tooltip content="只读角色" :disabled="!user.isReadonly">
+          <el-button
+            type="primary"
+            :disabled="user.isReadonly"
+            @click="ElMessage.info('原型演示：新增供应商将进入准入审核流程（AI 初审 + 人工终审）')"
+          >
+            新增供应商
+          </el-button>
+        </el-tooltip>
       </div>
     </div>
 

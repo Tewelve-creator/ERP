@@ -120,14 +120,11 @@ onMounted(fetchRows)
 
     <div class="table-head">
       <h2>{{ kindTab === 'ar' ? '应收发票（催收工作台入口）' : '应付发票（付款计划）' }}</h2>
-      <el-button
-        v-if="kindTab === 'ar'"
-        type="primary"
-        :disabled="user.isReadonly"
-        @click="router.push('/finance/receipt/new')"
-      >
-        收款登记
-      </el-button>
+      <el-tooltip v-if="kindTab === 'ar'" content="只读角色" :disabled="!user.isReadonly">
+        <el-button type="primary" :disabled="user.isReadonly" @click="router.push('/finance/receipt/new')">
+          收款登记
+        </el-button>
+      </el-tooltip>
     </div>
 
     <DataTable
@@ -150,18 +147,16 @@ onMounted(fetchRows)
         <el-tag v-if="row.overdue" type="danger" size="small" class="overdue-tag">逾期</el-tag>
       </template>
       <template #actions="{ row }">
-        <el-button
-          v-if="kindTab === 'ar'"
-          link
-          type="primary"
-          :disabled="user.isReadonly"
-          @click="toReceipt(row)"
-        >
-          收款登记
-        </el-button>
-        <el-button v-else link type="primary" :disabled="user.isReadonly" @click="ElMessage.info('原型演示：付款登记为示意入口')">
-          付款登记
-        </el-button>
+        <el-tooltip v-if="kindTab === 'ar'" content="只读角色" :disabled="!user.isReadonly">
+          <el-button link type="primary" :disabled="user.isReadonly" @click="toReceipt(row)">
+            收款登记
+          </el-button>
+        </el-tooltip>
+        <el-tooltip v-else content="只读角色" :disabled="!user.isReadonly">
+          <el-button link type="primary" :disabled="user.isReadonly" @click="ElMessage.info('原型演示：付款登记为示意入口')">
+            付款登记
+          </el-button>
+        </el-tooltip>
       </template>
     </DataTable>
   </div>

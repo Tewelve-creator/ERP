@@ -124,8 +124,12 @@ function controlType(f: FormField): string {
     </fieldset>
 
     <div class="foot">
-      <el-button type="primary" :disabled="readonly" @click="onSubmit">提交</el-button>
-      <el-button :disabled="readonly" @click="onReset">重置</el-button>
+      <el-tooltip content="只读角色" :disabled="!readonly">
+        <el-button type="primary" :disabled="readonly" @click="onSubmit">提交</el-button>
+      </el-tooltip>
+      <el-tooltip content="只读角色" :disabled="!readonly">
+        <el-button :disabled="readonly" @click="onReset">重置</el-button>
+      </el-tooltip>
     </div>
   </el-form>
 </template>

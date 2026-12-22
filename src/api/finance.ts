@@ -1,4 +1,4 @@
-import { filterByKeyword, mockRequest, paginate } from './request'
+import { filterByKeyword, mockRequest, paginate, sortByQuery } from './request'
 import {
   buildStatement,
   FINANCE_AGING,
@@ -87,7 +87,7 @@ export function getVouchers(q: PageQuery): Promise<PageResult<Voucher>> {
     if (typeof q.source === 'string' && q.source) {
       rows = rows.filter((v) => v.sourceLabel === q.source)
     }
-    return paginate(structuredClone(rows), q.page, q.size)
+    return paginate(sortByQuery(structuredClone(rows), q), q.page, q.size)
   }, 250)
 }
 
@@ -155,7 +155,7 @@ export function getArApList(
       `${r.no} ${r.partyName}`.toLowerCase(),
     )
     if (q.overdueOnly === true || q.overdueOnly === 'true') rows = rows.filter((r) => r.overdue)
-    return paginate(structuredClone(rows), q.page, q.size)
+    return paginate(sortByQuery(structuredClone(rows), q), q.page, q.size)
   }, 250)
 }
 

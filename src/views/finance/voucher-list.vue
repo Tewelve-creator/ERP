@@ -106,9 +106,11 @@ onMounted(fetchRows)
 
     <div class="table-head">
       <h2>会计凭证（凭证号自动连续，缺号可审计 · FIN-002）</h2>
-      <el-button type="primary" :disabled="user.isReadonly" @click="router.push('/finance/voucher/new')">
-        手工新增凭证
-      </el-button>
+      <el-tooltip content="只读角色" :disabled="!user.isReadonly">
+        <el-button type="primary" :disabled="user.isReadonly" @click="router.push('/finance/voucher/new')">
+          手工新增凭证
+        </el-button>
+      </el-tooltip>
     </div>
 
     <DataTable

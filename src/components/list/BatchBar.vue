@@ -3,15 +3,19 @@ import type { DictItem } from '@/types/common'
 
 /**
  * 列表页模式 · 批量操作条：
- * selectedCount === 0 时隐藏；disabled（只读角色）时按钮全禁用并提示「只读角色」。
+ * selectedCount === 0 时隐藏；写操作在只读角色下禁用并提示「只读角色」，
+ * 导出（export）属只读动作不受限（README §⑨：浏览/导出示意等只读动作不受限）。
  */
-defineProps<{
+const props = defineProps<{
   selectedCount: number
   actions: DictItem[]
   disabled?: boolean
 }>()
 
 const emit = defineEmits<{ action: [key: string | number] }>()
+
+/** 导出为只读动作，只读角色不禁用 */
+const isActionDisabled = (key: string | number) => !!props.disabled && key !== 'export'
 </script>
 
 <template>
@@ -20,10 +24,10 @@ const emit = defineEmits<{ action: [key: string | number] }>()
     <el-tooltip
       v-for="a in actions"
       :key="a.value"
-      :content="disabled ? '只读角色' : ''"
-      :disabled="!disabled"
+      :content="isActionDisabled(a.value) ? '只读角色' : ''"
+      :disabled="!isActionDisabled(a.value)"
     >
-      <el-button size="small" :disabled="disabled" @click="emit('action', a.value)">
+      <el-button size="small" :disabled="isActionDisabled(a.value)" @click="emit('action', a.value)">
         {{ a.label }}
       </el-button>
     </el-tooltip>

@@ -144,8 +144,12 @@ onMounted(fetchRows)
     <div class="table-head">
       <h2>列表页模式 · 演示</h2>
       <div class="head-actions">
-        <el-button @click="importVisible = true">模板导入</el-button>
-        <el-button type="primary" :disabled="user.isReadonly" @click="onCreate">新建</el-button>
+        <el-tooltip content="只读角色" :disabled="!user.isReadonly">
+          <el-button :disabled="user.isReadonly" @click="importVisible = true">模板导入</el-button>
+        </el-tooltip>
+        <el-tooltip content="只读角色" :disabled="!user.isReadonly">
+          <el-button type="primary" :disabled="user.isReadonly" @click="onCreate">新建</el-button>
+        </el-tooltip>
       </div>
     </div>
 

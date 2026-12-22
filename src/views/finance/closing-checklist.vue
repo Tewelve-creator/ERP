@@ -48,7 +48,9 @@ async function onClosing() {
       <div class="actions">
         <span class="switch-label">模拟全部通过</span>
         <el-switch v-model="simulateAllPass" aria-label="模拟全部通过开关" />
-        <el-button type="primary" :disabled="user.isReadonly" @click="onClosing">执行结账</el-button>
+        <el-tooltip content="只读角色" :disabled="!user.isReadonly">
+          <el-button type="primary" :disabled="user.isReadonly" @click="onClosing">执行结账</el-button>
+        </el-tooltip>
       </div>
     </div>
 

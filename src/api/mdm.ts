@@ -1,4 +1,4 @@
-import { filterByKeyword, mockRequest, paginate } from './request'
+import { filterByKeyword, mockRequest, paginate, sortByQuery } from './request'
 import { MDM_CUSTOMERS, MDM_MATERIALS, MDM_SUPPLIERS } from '@/mock/mdm'
 import type { PageQuery, PageResult } from '@/types/common'
 
@@ -43,7 +43,7 @@ export function getMaterials(q: PageQuery): Promise<PageResult<Material>> {
     )
     if (typeof q.category === 'string' && q.category) rows = rows.filter((m) => m.category === q.category)
     if (typeof q.status === 'string' && q.status) rows = rows.filter((m) => m.status === q.status)
-    return paginate(rows, q.page, q.size)
+    return paginate(sortByQuery(rows, q), q.page, q.size)
   }, 250)
 }
 
@@ -61,7 +61,7 @@ export function getCustomers(q: PageQuery): Promise<PageResult<Customer>> {
     )
     if (typeof q.level === 'string' && q.level) rows = rows.filter((c) => c.level === q.level)
     if (typeof q.status === 'string' && q.status) rows = rows.filter((c) => c.status === q.status)
-    return paginate(rows, q.page, q.size)
+    return paginate(sortByQuery(rows, q), q.page, q.size)
   }, 250)
 }
 

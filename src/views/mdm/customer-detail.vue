@@ -69,6 +69,7 @@ function cancelEdit() {
 }
 
 function onSave() {
+  if (user.isReadonly) return
   item.value = { ...(item.value as Customer), ...(model.value as Partial<Customer>) }
   editMode.value = false
   ElMessage.success('已保存（原型演示：仅内存态）')
@@ -92,7 +93,9 @@ function onSave() {
             编辑
           </el-button>
           <template v-else>
-            <el-button type="primary" @click="onSave">保存</el-button>
+            <el-tooltip content="只读角色" :disabled="!user.isReadonly">
+              <el-button type="primary" :disabled="user.isReadonly" @click="onSave">保存</el-button>
+            </el-tooltip>
             <el-button @click="cancelEdit">取消</el-button>
           </template>
         </template>
